@@ -1,0 +1,1 @@
+This page describes how to reproduce the MountainCar visualization figures along with the numerical results shown for both MountainCar and CartPole.
