@@ -20,7 +20,7 @@ using either ```MuzeroMC.json```, ```MuzeroMC_d.json```, or ```MuzeroMC_kl.json`
 ```python Main.py experiment -c Tourney_MC_MuZeroBlindfold.json``` <br>
 It is important to specify the correct paths within this file for each of the runs. So for each trained agent, one must *correct* the ```name```, ```output_dir``` and all ```file``` entries within the ```players``` list.
 
-All runs provide tons of data in the form of tensorboard event files, keras model checkpoint files, and the most recent replay-buffer.
+All runs can provide quite a bit of data in the form of tensorboard event files, keras model checkpoint files, and the most recent replay-buffer.
 
 ### Handling the data
 For the results shown on our main README page, we parsed all tensorboard event files to extract the average trial rewards --- this should be straight-forward but can take some time as some tensorboard files can be quite large (it may help to remove the ```--debug``` flag for this). The visualizations for the numerical results were then made in the [Ablation Analysis Notebook](https://github.com/kaesve/muzero/blob/master/publish/Ablation%20Analysis.ipynb), which should take you through the visualization process.
