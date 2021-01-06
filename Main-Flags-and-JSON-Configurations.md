@@ -35,8 +35,8 @@ There are two types of JSON files within our codebase, the [**ModelConfig**](htt
 Example JSON files for specifying a single agent are already provided in [Configurations/ModelConfigs](https://github.com/kaesve/muzero/tree/master/Configurations/ModelConfigs), each parameter that we used is specified within the [.format.json](https://github.com/kaesve/muzero/tree/master/Configurations/ModelConfigs/.format.json) file.
 The structure of this file is as follows:
  - General arguments: ```name```, ```algorithm```, and ```architecture```. For the latter two arguments, see [Agents/__init__.py](https://github.com/kaesve/muzero/blob/master/Agents/__init__.py) to see the currently implemented options.
- - Algorithm arguments ```args```. These values provide the arguments such as MCTS simulation number, or n-step return discounting.
- - Neural Network arguments ```net_args```. These values are used to create neural networks in a modular fashion.
+ - Algorithm arguments ```args```. These values provide the arguments such as MCTS simulation number, or n-step return discounting. Whether the values here are actually used depends on the implementation specified by ```algorithm```.
+ - Neural Network arguments ```net_args```. These values are used to create neural networks in a modular fashion. Whether the values here are actually used depends on the implementation specified by ```architecture```.
 
 ### JobConfig
 Example JSON files for experiments are again provided in [Configurations/JobConfigs](https://github.com/kaesve/muzero/tree/master/Configurations/JobConfigs) with the corresponding format specified in [.format.json](https://github.com/kaesve/muzero/tree/master/Configurations/JobConfigs/.format.json). The requisite structure of these files differ slightly depedendent on the specified experiment. An overview of the implemented experiments is given in [Experimenter/__init__.py](https://github.com/kaesve/muzero/blob/master/Experimenter/__init__.py), this includes the option to perform tourneys across a pool of Agents (including checkpointed models during training) and the option to train a **ModelConfig** over a grid of varied hyperparameters.
