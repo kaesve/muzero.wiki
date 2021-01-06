@@ -22,12 +22,14 @@ The ```experiment``` flag is used to specify an overencompassing JSON configurat
  - ```-c [FILE]``` Path to the JSON configuration file that specifies a **JobConfig**. 
 
 A functioning example to this pipeline, in strict order, is: <br>
-```python Main.py experiment -c Configurations/JobConfigs/CartPoleAblations.json [optional flags]```
+```python Main.py experiment -c Configurations/JobConfigs/CartPoleAblations.json [optional flags]``` <br>
 Note that [optional flags] may not be utilized when performing a parameter-grid analysis, this experiment pipeline functions as a manager for scheduling training runs. Flags for each training instance can be provided within the **JobConfig**.
 
 ### Play Pipeline:
 The ```play``` flag is used to apply a learned agent on a particular environment. TODO
 
 ## Model Configuration
+There are two types of JSON files within our codebase, the [**ModelConfig**](https://github.com/kaesve/muzero/blob/master/Configurations/ModelConfigs/.format.json) and the [**JobConfig**](https://github.com/kaesve/muzero/blob/master/Configurations/JobConfigs/.format.json). The overall format of both are already provided in the repository, this section describes them in more detail.
+
 
 
