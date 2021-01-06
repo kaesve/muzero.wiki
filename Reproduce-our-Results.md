@@ -23,7 +23,7 @@ It is important to specify the correct paths within this file for each of the ru
 All runs can provide quite a bit of data in the form of tensorboard event files, keras model checkpoint files, and the most recent replay-buffer.
 
 ### Handling the data
-For the results shown on our main README page, we parsed all tensorboard event files to extract the average trial rewards --- this should be straight-forward but can take some time as some tensorboard files can be quite large (it may help to remove the ```--debug``` flag for this). The visualizations for the numerical results were then made in the [Ablation Analysis Notebook](https://github.com/kaesve/muzero/blob/master/publish/Ablation%20Analysis.ipynb), which should take you through the visualization process.
+For the results shown on our main README page, we parsed all tensorboard event files to extract the average trial rewards --- this should be straight-forward but can take some time as some tensorboard files can be quite large (it may help to remove the ```--debug``` flag for this). The visualizations for the numerical results were then made in the [Ablation Analysis Notebook](https://github.com/kaesve/muzero/blob/master/publish/Ablation%20Analysis.ipynb), which should illustrate the visualization process.
 
 To utilize our visualization tool for MuZero MountainCar at https://kaesve.nl/projects/cartpole-inspector/#/, you can either choose to view existing models or generate new data from freshly trained agents. The process of generating the plot data is outlined in our [MDP Abstraction Notebook](https://github.com/kaesve/muzero/blob/master/publish/MDP%20Abstraction%20Analysis.ipynb).
 
