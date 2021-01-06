@@ -1,4 +1,4 @@
-To run the code, you must specify the hyperparameters for MuZero along with some functional parameters. This section describes each parameter within the JSON files and how to run different parts of the experiment pipeline.
+To run the code, you must specify the hyperparameters for MuZero along with some functional parameters. This page describes the structure of the JSON files and how to run the different parts of our code.
 
 ## Main Flags
 From the root/ main, our code is split into three pipelines: ```train```, ```experiment```, and ```play```. Aside from selecting the pipeline, general options that can be given to Main include the following flags:
@@ -28,8 +28,20 @@ Note that [optional flags] may not be utilized when performing a parameter-grid 
 ### Play Pipeline:
 The ```play``` flag is used to apply a learned agent on a particular environment. TODO
 
-## Model Configuration
-There are two types of JSON files within our codebase, the [**ModelConfig**](https://github.com/kaesve/muzero/blob/master/Configurations/ModelConfigs/.format.json) and the [**JobConfig**](https://github.com/kaesve/muzero/blob/master/Configurations/JobConfigs/.format.json). The overall format of both are already provided in the repository, this section describes them in more detail.
+## JSON Configuration files
+There are two types of JSON files within our codebase, the [**ModelConfig**](https://github.com/kaesve/muzero/blob/master/Configurations/ModelConfigs/.format.json) and the [**JobConfig**](https://github.com/kaesve/muzero/blob/master/Configurations/JobConfigs/.format.json). The overall format of both are already provided in the repository, this section describes the structure of the JSON files in more detail --- but not every value explicitly.
+
+### ModelConfig
+Example JSON files for specifying a single agent are already provided in [Configurations/ModelConfigs](https://github.com/kaesve/muzero/tree/master/Configurations/ModelConfigs), each parameter that we used is specified within the [.format.json](https://github.com/kaesve/muzero/tree/master/Configurations/ModelConfigs/.format.json) file.
+The structure of this file is as follows:
+ - General arguments: ```name```, ```algorithm```, and ```architecture```. For the latter two arguments, see [Agents/__init__.py](https://github.com/kaesve/muzero/blob/master/Agents/__init__.py) to see the currently implemented options.
+ - Algorithm arguments ```args```. These values provide the arguments such as MCTS simulation number, or n-step return discounting.
+ - Neural Network arguments ```net_args```. These values are used to create neural networks in a modular fashion.
+
+### JobConfig
+Example JSON files for experiments are again provided in [Configurations/JobConfigs](https://github.com/kaesve/muzero/tree/master/Configurations/JobConfigs) with the corresponding format specified in [.format.json](https://github.com/kaesve/muzero/tree/master/Configurations/JobConfigs/.format.json). The requisite structure of these files differ slightly depedendent on the specified experiment. An overview of the implemented experiments is given in [Experimenter/__init__.py](https://github.com/kaesve/muzero/blob/master/Experimenter/__init__.py), this includes the option to perform tourneys across a pool of Agents (including checkpointed models during training) and the option to train a **ModelConfig** over a grid of varied hyperparameters.
+
+Important parameters for pipeline specification and bookkeeping are the ```name```, ```experiment```, and ```output_dir``` keys.
 
 
 
