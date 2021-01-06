@@ -1,7 +1,9 @@
 This page describes how to reproduce the MountainCar visualization figures along with the numerical results shown for both MountainCar and CartPole.
 
 ### Generating the data
-**CartPole**: Generating the data for our results should be quite straightforward, we provided all neccesary JSON configuration files within [publish/configs](https://github.com/kaesve/muzero/tree/master/publish/configs). For the CartPole ablation analysis, you can run: <br>
+Generating the data for our results should be quite straightforward, we provided all neccesary JSON configuration files within [publish/configs](https://github.com/kaesve/muzero/tree/master/publish/configs). 
+
+**CartPole**: For the CartPole ablation analysis, you can run: <br>
 ```python Main.py experiment -c CartpoleAblations.json --gpu -1``` <br>
 Before you do this, however, you may want to alter the ```n_jobs``` flag in this file for hyperthreading. 
 
