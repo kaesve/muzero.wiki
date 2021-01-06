@@ -1,1 +1,1 @@
-In this page we describe how you can implement your own MuZero or AlphaZero agent.
+In this page we describe how you can implement your own MuZero or AlphaZero agent within our framework.
